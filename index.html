@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genshin Impact — Гайд по покупке аккаунта</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gi-bg: #0b0d18;
+  --gi-deep: #080a12;
+  --gi-surface: #111628;
+  --gi-panel: #161c30;
+  --gi-border: #2a3158;
+  --gi-gold: #c8a84b;
+  --gi-gold2: #e8c96a;
+  --gi-teal: #4ecdc4;
+  --gi-blue: #5b8fe8;
+  --gi-purple: #9b7fe8;
+  --gi-red: #e85b5b;
+  --gi-green: #6ecb8a;
+  --gi-text: #c8d0e8;
+  --gi-muted: #5a6480;
+  --gi-star: #f0c040;
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Crimson Pro', serif;
+  --font-mono: 'Source Code Pro', monospace;
+
+  /* Element colors */
+  --pyro: #e8603a;
+  --hydro: #3ab8e8;
+  --cryo: #7ad4f0;
+  --electro: #c87ae8;
+  --anemo: #70d4b8;
+  --geo: #e8b040;
+  --dendro: #84cc40;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--gi-bg);
+  color: var(--gi-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* PAPER TEXTURE LAYER */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(91,143,232,0.04) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:999;
+}
+
+/* HERO */
+.hero {
+  position:relative;
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:0;
+  overflow:hidden;
+  border-bottom:1px solid var(--gi-border);
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 100% at 75% 40%, rgba(155,127,232,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 20% 60%, rgba(200,168,75,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 60% at 50% 0%, rgba(91,143,232,0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #06080f 0%, #0b0d18 50%, #0e1120 100%);
+}
+
+/* Floating particles */
+.particles {
+  position:absolute; inset:0; overflow:hidden;
+}
+.particle {
+  position:absolute;
+  border-radius:50%;
+  animation:float linear infinite;
+  opacity:0;
+}
+@keyframes float {
+  0%   { transform:translateY(100%) translateX(0); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:0.6; }
+  100% { transform:translateY(-20vh) translateX(var(--drift)); opacity:0; }
+}
+
+.hero-content {
+  position:relative;
+  padding:2.5rem 2.5rem 2.5rem;
+  max-width:900px;
+  margin:0 auto;
+  width:100%;
+}
+
+.hero-eyebrow {
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--gi-gold);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  margin-bottom:1.25rem;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.hero-eyebrow::before {
+  content:'';
+  width:40px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gi-gold));
+}
+
+.hero-eyebrow::after {
+  content:'';
+  width:40px; height:1px;
+  background:linear-gradient(90deg, var(--gi-gold), transparent);
+}
+
+.hero h1 {
+  font-family:var(--font-title);
+  font-size:clamp(1.8rem, 5vw, 3.4rem);
+  font-weight:700;
+  color:#fff;
+  line-height:1.1;
+  letter-spacing:0.04em;
+  margin-bottom:0.6rem;
+}
+
+.hero h1 em {
+  font-style:normal;
+  background:linear-gradient(135deg, var(--gi-gold) 0%, var(--gi-gold2) 60%, #fff 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub {
+  font-size:14px;
+  color:var(--gi-muted);
+  font-family:var(--font-mono);
+  letter-spacing:0.05em;
+  margin-bottom:1.75rem;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.hero-sub span { display:flex; align-items:center; gap:6px; }
+.live-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--gi-green);
+  box-shadow:0 0 8px var(--gi-green);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:0.5;box-shadow:0 0 4px var(--gi-green);} 50%{opacity:1;box-shadow:0 0 12px var(--gi-green);} }
+
+/* STAT CARDS ROW */
+.hero-stats {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1px;
+  background:var(--gi-border);
+  border:1px solid var(--gi-border);
+  border-top:2px solid rgba(200,168,75,0.4);
+}
+
+.hstat {
+  background:rgba(11,13,24,0.95);
+  padding:0.85rem 1rem;
+  text-align:center;
+}
+
+.hstat-val {
+  font-family:var(--font-title);
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  display:block;
+}
+
+.hstat-label {
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--gi-muted);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-top:2px;
+  display:block;
+}
+
+/* ORNAMENT DIVIDERS */
+.ornament {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:1.5rem 0;
+  opacity:0.4;
+}
+.ornament::before, .ornament::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gi-gold));
+}
+.ornament::after { background:linear-gradient(90deg, var(--gi-gold), transparent); }
+.ornament-diamond {
+  width:8px; height:8px;
+  background:var(--gi-gold);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+
+/* LAYOUT */
+.container { max-width:900px; margin:0 auto; padding:0 1.5rem; }
+
+/* TOC */
+.toc {
+  background:var(--gi-panel);
+  border:1px solid var(--gi-border);
+  border-top:2px solid var(--gi-gold);
+  padding:1.5rem 1.75rem;
+  margin:2rem 0;
+  position:relative;
+}
+
+.toc::before {
+  content:'✦';
+  position:absolute;
+  top:-1px; left:50%;
+  transform:translate(-50%, -50%);
+  color:var(--gi-gold);
+  font-size:14px;
+  background:var(--gi-panel);
+  padding:0 8px;
+}
+
+.toc-title {
+  font-family:var(--font-title);
+  font-size:12px;
+  font-weight:600;
+  color:var(--gi-gold);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  margin-bottom:1rem;
+  text-align:center;
+}
+
+.toc-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px 24px;
+}
+
+.toc a {
+  color:var(--gi-muted);
+  text-decoration:none;
+  font-size:13px;
+  font-family:var(--font-mono);
+  transition:color 0.2s;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.toc a::before { content:'◈'; font-size:9px; color:var(--gi-gold); opacity:0.5; }
+.toc a:hover { color:var(--gi-gold); }
+
+/* SECTIONS */
+.section { padding:2.5rem 0; border-bottom:1px solid rgba(42,49,88,0.5); }
+.section:last-child { border-bottom:none; }
+
+.section-header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:1.75rem;
+}
+
+.section-num {
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--gi-gold);
+  background:rgba(200,168,75,0.08);
+  border:1px solid rgba(200,168,75,0.25);
+  padding:4px 10px;
+  letter-spacing:0.12em;
+  flex-shrink:0;
+}
+
+.section-title {
+  font-family:var(--font-title);
+  font-size:1.5rem;
+  font-weight:600;
+  color:#fff;
+  letter-spacing:0.05em;
+}
+
+p { margin-bottom:0.9rem; }
+
+/* ELEMENT BADGE */
+.el {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-family:var(--font-mono);
+  padding:2px 8px;
+  border-radius:3px;
+  font-weight:500;
+  vertical-align:middle;
+}
+.el-pyro    { background:rgba(232,96,58,0.15); color:var(--pyro); border:1px solid rgba(232,96,58,0.3); }
+.el-hydro   { background:rgba(58,184,232,0.15); color:var(--hydro); border:1px solid rgba(58,184,232,0.3); }
+.el-cryo    { background:rgba(122,212,240,0.15); color:var(--cryo); border:1px solid rgba(122,212,240,0.3); }
+.el-electro { background:rgba(200,122,232,0.15); color:var(--electro); border:1px solid rgba(200,122,232,0.3); }
+.el-anemo   { background:rgba(112,212,184,0.15); color:var(--anemo); border:1px solid rgba(112,212,184,0.3); }
+.el-geo     { background:rgba(232,176,64,0.15); color:var(--geo); border:1px solid rgba(232,176,64,0.3); }
+.el-dendro  { background:rgba(132,204,64,0.15); color:var(--dendro); border:1px solid rgba(132,204,64,0.3); }
+
+/* STAR RATING */
+.stars { color:var(--gi-star); font-size:12px; letter-spacing:1px; }
+.stars-5 { color:#f0c040; }
+.stars-4 { color:#c890d0; }
+
+/* CHARACTER TIER TABLE */
+.char-table {
+  width:100%;
+  border-collapse:collapse;
+  margin:1.25rem 0;
+  font-size:13px;
+}
+
+.char-table th {
+  font-family:var(--font-title);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--gi-muted);
+  padding:8px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--gi-border);
+}
+
+.char-table td {
+  padding:9px 12px;
+  border-bottom:1px solid rgba(42,49,88,0.3);
+  vertical-align:middle;
+}
+
+.char-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+.char-name {
+  font-family:var(--font-title);
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+}
+
+.tier-s  { background:linear-gradient(90deg,rgba(232,96,58,0.2),transparent); border-left:3px solid var(--pyro); }
+.tier-a  { background:linear-gradient(90deg,rgba(200,122,232,0.15),transparent); border-left:3px solid var(--electro); }
+.tier-b  { background:linear-gradient(90deg,rgba(91,143,232,0.12),transparent); border-left:3px solid var(--gi-blue); }
+
+.val-high { color:var(--gi-green); font-family:var(--font-mono); font-size:12px; font-weight:500; }
+.val-mid  { color:var(--gi-gold); font-family:var(--font-mono); font-size:12px; }
+.val-low  { color:var(--gi-muted); font-family:var(--font-mono); font-size:12px; }
+
+/* ALERTS */
+.alert {
+  padding:1.1rem 1.4rem;
+  margin:1.25rem 0;
+  border-left:3px solid;
+  position:relative;
+}
+
+.alert-warn   { background:rgba(232,91,91,0.07); border-color:var(--gi-red); }
+.alert-tip    { background:rgba(110,203,138,0.07); border-color:var(--gi-green); }
+.alert-info   { background:rgba(91,143,232,0.07); border-color:var(--gi-blue); }
+.alert-gold   { background:rgba(200,168,75,0.08); border-color:var(--gi-gold); }
+.alert-purple { background:rgba(155,127,232,0.08); border-color:var(--gi-purple); }
+
+.alert-label {
+  font-family:var(--font-title);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.alert-warn   .alert-label { color:var(--gi-red); }
+.alert-tip    .alert-label { color:var(--gi-green); }
+.alert-info   .alert-label { color:var(--gi-blue); }
+.alert-gold   .alert-label { color:var(--gi-gold); }
+.alert-purple .alert-label { color:var(--gi-purple); }
+
+.alert p { font-size:14px; margin-bottom:0; }
+
+/* INFO CARDS */
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+  gap:10px;
+  margin:1.25rem 0;
+}
+
+.info-card {
+  background:var(--gi-panel);
+  border:1px solid var(--gi-border);
+  padding:1rem 1.1rem;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+
+.info-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--gi-gold), transparent);
+  opacity:0.3;
+}
+
+.info-card:hover { border-color:rgba(200,168,75,0.4); }
+
+.info-card-label {
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--gi-muted);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:6px;
+}
+
+.info-card-val {
+  font-family:var(--font-title);
+  font-size:1.4rem;
+  font-weight:700;
+  color:#fff;
+}
+
+.info-card-sub {
+  font-size:12px;
+  color:var(--gi-muted);
+  margin-top:3px;
+  font-family:var(--font-mono);
+}
+
+/* SCAM CARDS */
+.scam-card {
+  background:var(--gi-panel);
+  border:1px solid rgba(232,91,91,0.25);
+  border-top:2px solid var(--gi-red);
+  padding:1rem 1.25rem;
+  margin-bottom:10px;
+  transition:border-color 0.2s;
+}
+
+.scam-card:hover { border-color:rgba(232,91,91,0.5); }
+
+.scam-title {
+  font-family:var(--font-title);
+  font-size:14px;
+  font-weight:600;
+  color:var(--gi-red);
+  letter-spacing:0.05em;
+  margin-bottom:5px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.scam-badge {
+  font-family:var(--font-mono);
+  font-size:10px;
+  background:var(--gi-red);
+  color:#fff;
+  padding:1px 6px;
+  border-radius:2px;
+}
+
+.scam-desc { font-size:13px; color:var(--gi-text); margin-bottom:5px; }
+.scam-how  { font-size:12px; color:var(--gi-muted); }
+.scam-how strong { color:var(--gi-green); }
+
+/* STEPS */
+.steps { margin:1rem 0; }
+.step {
+  display:flex;
+  gap:16px;
+  margin-bottom:1.25rem;
+  position:relative;
+}
+.step:not(:last-child)::after {
+  content:'';
+  position:absolute;
+  left:18px; top:40px; bottom:-8px;
+  width:1px;
+  background:linear-gradient(180deg, var(--gi-gold), transparent);
+  opacity:0.2;
+}
+.step-icon {
+  width:36px; height:36px;
+  background:rgba(200,168,75,0.1);
+  border:1px solid rgba(200,168,75,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-title);
+  font-size:13px;
+  color:var(--gi-gold);
+  flex-shrink:0;
+  border-radius:2px;
+}
+.step-title {
+  font-family:var(--font-title);
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  letter-spacing:0.04em;
+  margin-bottom:4px;
+}
+.step-desc { font-size:13px; color:var(--gi-text); }
+
+/* CHECKLIST */
+.checklist { list-style:none; margin:1rem 0; }
+.checklist li {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid rgba(42,49,88,0.3);
+  font-size:13px;
+}
+.checklist li:last-child { border-bottom:none; }
+.check-box {
+  width:18px; height:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+  font-size:10px;
+  border-radius:2px;
+}
+.ck-ok   { background:rgba(110,203,138,0.15); color:var(--gi-green); border:1px solid rgba(110,203,138,0.3); }
+.ck-warn { background:rgba(232,91,91,0.15);   color:var(--gi-red);   border:1px solid rgba(232,91,91,0.3); }
+.ck-star { background:rgba(240,192,64,0.15);  color:var(--gi-star);  border:1px solid rgba(240,192,64,0.3); }
+
+/* AR GAUGE */
+.ar-gauge {
+  background:var(--gi-panel);
+  border:1px solid var(--gi-border);
+  padding:1.25rem;
+  margin:1.25rem 0;
+}
+
+.ar-gauge-label {
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--gi-muted);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:14px;
+}
+
+.ar-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+  font-size:13px;
+}
+
+.ar-num {
+  font-family:var(--font-title);
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+  min-width:40px;
+}
+
+.ar-bar-wrap {
+  flex:1;
+  background:rgba(255,255,255,0.05);
+  height:10px;
+  border-radius:2px;
+  overflow:hidden;
+}
+
+.ar-bar {
+  height:100%;
+  border-radius:2px;
+  transition:width 0.5s ease;
+}
+
+.ar-desc {
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--gi-muted);
+  min-width:160px;
+  text-align:right;
+}
+
+/* CONSTELLATION DISPLAY */
+.const-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(42,49,88,0.3);
+  font-size:13px;
+}
+
+.const-badge {
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  padding:2px 8px;
+  border-radius:2px;
+  min-width:32px;
+  text-align:center;
+}
+.c0  { background:rgba(90,100,128,0.3); color:var(--gi-muted); }
+.c1  { background:rgba(110,203,138,0.15); color:var(--gi-green); border:1px solid rgba(110,203,138,0.3); }
+.c2  { background:rgba(91,143,232,0.15); color:var(--gi-blue); border:1px solid rgba(91,143,232,0.3); }
+.c6  { background:rgba(200,168,75,0.2); color:var(--gi-gold); border:1px solid rgba(200,168,75,0.4); }
+
+/* FORMULA */
+.formula {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--gi-border);
+  border-left:3px solid var(--gi-teal);
+  padding:12px 16px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--gi-teal);
+  margin:1rem 0;
+  letter-spacing:0.04em;
+}
+
+/* TOOLTIP HIGHLIGHT */
+.hl   { color:var(--gi-gold); font-style:italic; }
+.hl-b { color:var(--gi-blue); }
+.hl-g { color:var(--gi-green); }
+.hl-r { color:var(--gi-red); }
+.hl-p { color:var(--gi-purple); }
+
+strong { color:#fff; font-weight:500; }
+
+/* READING BAR */
+.reading-bar {
+  position:fixed;
+  top:0; left:0;
+  height:2px;
+  background:linear-gradient(90deg, var(--gi-gold) 0%, var(--gi-teal) 100%);
+  z-index:2000;
+  width:0%;
+  transition:width 0.1s;
+}
+
+/* PRODUCT BLOCK (название и описание) */
+.product-block {
+  background:var(--gi-panel);
+  border:1px solid var(--gi-border);
+  border-top:2px solid var(--gi-gold);
+  padding:1.5rem 1.75rem;
+  margin:2rem 0;
+  position:relative;
+}
+
+.product-block::before {
+  content:'✦ ГОТОВЫЙ ЛИСТИНГ ✦';
+  position:absolute;
+  top:-1px; left:50%;
+  transform:translate(-50%, -50%);
+  font-family:var(--font-title);
+  font-size:10px;
+  letter-spacing:0.15em;
+  color:var(--gi-gold);
+  background:var(--gi-panel);
+  padding:0 12px;
+}
+
+.product-name {
+  font-family:var(--font-title);
+  font-size:1.2rem;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:0.5rem;
+  letter-spacing:0.06em;
+}
+
+.product-desc {
+  font-size:14px;
+  color:var(--gi-text);
+  line-height:1.65;
+  white-space:pre-wrap;
+}
+
+.product-desc .tag-line {
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--gi-muted);
+  margin-top:0.75rem;
+  display:block;
+}
+
+/* FOOTER */
+.guide-footer {
+  margin-top:3rem;
+  padding:2rem;
+  background:var(--gi-panel);
+  border:1px solid var(--gi-border);
+  text-align:center;
+}
+
+.footer-logo {
+  font-family:var(--font-title);
+  font-size:2rem;
+  font-weight:900;
+  letter-spacing:0.1em;
+  background:linear-gradient(135deg, var(--gi-gold), var(--gi-gold2), #fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:0.5rem;
+}
+
+.guide-footer p {
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--gi-muted);
+  margin-bottom:4px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero h1, .hero-sub, .hero-stats { animation:fadeInUp 0.7s ease both; }
+.hero-sub  { animation-delay:0.12s; }
+.hero-stats{ animation-delay:0.22s; }
+
+/* RESPONSIVE */
+@media(max-width:640px) {
+  .hero-content { padding:1.5rem 1rem; }
+  .container { padding:0 1rem; }
+  .hero-stats { grid-template-columns:repeat(2,1fr); }
+  .toc-grid { grid-template-columns:1fr; }
+  .info-grid { grid-template-columns:1fr 1fr; }
+  .char-table { font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Genshin Impact · Reroll Guide · 2025</div>
+    <h1>Как купить аккаунт<br>и не <em>слить примогемы</em></h1>
+    <div class="hero-sub">
+      <span><span class="live-dot"></span> Актуально</span>
+      <span>·</span>
+      <span>Гайд по реролл-аккаунтам</span>
+      <span>·</span>
+      <span>~15 мин чтения</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--gi-gold);">5★</span>
+        <span class="hstat-label">Лимитки и стандарт</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--gi-red);">7</span>
+        <span class="hstat-label">Схем развода</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--gi-teal);">AR</span>
+        <span class="hstat-label">Что значит ранг</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--gi-purple);">C0–C6</span>
+        <span class="hstat-label">Созвездия и цена</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="toc" style="margin-top:2rem;">
+  <div class="toc-title">Содержание</div>
+  <div class="toc-grid">
+    <a href="#basics">Что такое реролл-аккаунт</a>
+    <a href="#ar">Adventure Rank — что это значит</a>
+    <a href="#chars">Топ персонажи и их ценность</a>
+    <a href="#consts">Созвездия — C0 vs C1 vs C6</a>
+    <a href="#weapons">Сигнатурное оружие</a>
+    <a href="#evaluate">Как правильно оценить аккаунт</a>
+    <a href="#scams">7 схем развода</a>
+    <a href="#checklist">Пошаговый чеклист покупки</a>
+    <a href="#listing">Название и описание для листинга</a>
+  </div>
+</div>
+
+<!-- S1: BASICS -->
+<div class="section" id="basics">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Что такое реролл-аккаунт</h2>
+  </div>
+
+  <p>Реролл в Genshin — это процесс создания нового аккаунта и трата стартовых примогемов/крутей до получения нужного 5★ персонажа. Так как один реролл занимает <span class="hl">30–60 минут</span> и даёт лишь ~20 круток с шансом 0.6% на 5★, большинство игроков просто покупают уже готовый аккаунт с нужными персонажами.</p>
+
+  <p><strong>Реролл-аккаунт</strong> — это аккаунт с низким Adventure Rank (AR7–AR55) где уже есть 1–5+ лимитных 5★ персонажей. Стоимость отражает: какие именно персонажи есть, их созвездия, наличие сигнатурного оружия, AR и прогресс.</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">Стартовый реролл</div>
+      <div class="info-card-val" style="color:var(--gi-teal);">AR7–20</div>
+      <div class="info-card-sub">1–2 лимитки, почти без прокачки</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Мид-аккаунт</div>
+      <div class="info-card-val" style="color:var(--gi-blue);">AR45–50</div>
+      <div class="info-card-sub">3–6 лимиток, открыт Абисс</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Прокачанный</div>
+      <div class="info-card-val" style="color:var(--gi-gold);">AR55–60</div>
+      <div class="info-card-sub">10+ лимиток, полная контентная база</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Whale / Жирный</div>
+      <div class="info-card-val" style="color:var(--gi-purple);">C2–C6</div>
+      <div class="info-card-sub">Созвездия, сигнатуры, 20+ лимиток</div>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <div class="alert-label">Важно понимать</div>
+    <p>Торговля аккаунтами нарушает ToS HoYoverse. Это означает: теоретически аккаунт могут заблокировать (на практике это редкость), но главный риск — что <strong>оригинальный владелец может вернуть аккаунт через поддержку</strong>, предъявив чеки оплаты. Поэтому требуй полный доступ к почте при покупке.</p>
+  </div>
+</div>
+
+<!-- S2: AR -->
+<div class="section" id="ar">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Adventure Rank — что реально значит</h2>
+  </div>
+
+  <p>AR (Adventure Rank) — это основной показатель прогресса аккаунта. Он влияет на <span class="hl">World Level</span> (уровень врагов), доступный контент и силу артефактов. Многие не знают что AR45 и AR50 — принципиально разные аккаунты.</p>
+
+  <div class="ar-gauge">
+    <div class="ar-gauge-label">> Что открывается на разных уровнях AR</div>
+    <div class="ar-row">
+      <div class="ar-num">AR 7</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:12%;background:#4ecdc4;"></div></div>
+      <div class="ar-desc">Только стартовый контент, крутки</div>
+    </div>
+    <div class="ar-row">
+      <div class="ar-num">AR 20</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:30%;background:#5b8fe8;"></div></div>
+      <div class="ar-desc">Resin / смоляная система открыта</div>
+    </div>
+    <div class="ar-row">
+      <div class="ar-num">AR 35</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:52%;background:#9b7fe8;"></div></div>
+      <div class="ar-desc">Домен артефактов открыт, WL4</div>
+    </div>
+    <div class="ar-row">
+      <div class="ar-num">AR 45</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:74%;background:#c8a84b;"></div></div>
+      <div class="ar-desc" style="color:var(--gi-gold);">★ Абисс, WL7, золотые артефакты</div>
+    </div>
+    <div class="ar-row">
+      <div class="ar-num">AR 50</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:85%;background:#e8603a;"></div></div>
+      <div class="ar-desc" style="color:var(--pyro);">WL8 (макс), лучшие артефакты</div>
+    </div>
+    <div class="ar-row">
+      <div class="ar-num">AR 55+</div>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:100%;background:linear-gradient(90deg,#c8a84b,#e8c96a);"></div></div>
+      <div class="ar-desc" style="color:var(--gi-gold);">Полностью прокачан, Memories</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-label">Ключевой момент — AR45</div>
+    <p>AR45 — это <strong>минимальный стандарт для нормальной игры</strong>. На AR45 открывается World Level 7, можно фармить 5★ артефакты с максимальными статами и полноценно проходить Spiral Abyss (Башня). Аккаунты ниже AR45 — это "недоделки" для казуального старта, не для серьёзной игры.</p>
+  </div>
+
+  <div class="alert alert-warn">
+    <div class="alert-label">Подводный камень AR</div>
+    <p>Продавец может написать "AR50, 5 персонажей" — но если персонажи не прокачаны (уровень 1, таланты 1/1/1, нет артефактов) — это пустой аккаунт. AR сам по себе не равен силе. Всегда уточняй <strong>уровень персонажей и наличие артефактов</strong>.</p>
+  </div>
+</div>
+
+<!-- S3: CHARACTERS -->
+<div class="section" id="chars">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Персонажи и их ценность</h2>
+  </div>
+
+  <p>Не все 5★ равны. Есть персонажи, которые поднимают стоимость аккаунта в разы, и есть стандартные 5★, которые почти ничего не добавляют. Вот полный расклад по ценности — <strong>на языке реального рынка 2025 года</strong>.</p>
+
+  <table class="char-table">
+    <thead>
+      <tr>
+        <th>Персонаж</th>
+        <th>Элемент</th>
+        <th>Роль</th>
+        <th>Ценность C0</th>
+        <th>Почему</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="tier-s">
+        <td><div class="char-name">Neuvillette</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-hydro">Hydro</span></td>
+        <td>On-field DPS</td>
+        <td class="val-high">ОЧЕНЬ ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Топ-1 DPS 2024–2025, не требует поддержек, соло бьёт всё</td>
+      </tr>
+      <tr class="tier-s">
+        <td><div class="char-name">Furina</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-hydro">Hydro</span></td>
+        <td>Flex Support</td>
+        <td class="val-high">ОЧЕНЬ ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Архонт Фонтейна, баффает ЛЮБУЮ команду на +40–60% урона</td>
+      </tr>
+      <tr class="tier-s">
+        <td><div class="char-name">Kazuha</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-anemo">Anemo</span></td>
+        <td>Sub-DPS / Buffer</td>
+        <td class="val-high">ОЧЕНЬ ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Лучший анемо-саппорт, нужен в 90% команд, редкий реран</td>
+      </tr>
+      <tr class="tier-s">
+        <td><div class="char-name">Zhongli</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-geo">Geo</span></td>
+        <td>Shielder</td>
+        <td class="val-high">ОЧЕНЬ ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Лучший щит в игре, ломает иммунитеты, упрощает всё</td>
+      </tr>
+      <tr class="tier-s">
+        <td><div class="char-name">Nahida</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-dendro">Dendro</span></td>
+        <td>On/Off-field Support</td>
+        <td class="val-high">ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Единственный дендро-архонт, ключ ко всему дендро-мете</td>
+      </tr>
+      <tr class="tier-a">
+        <td><div class="char-name">Hu Tao</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-pyro">Pyro</span></td>
+        <td>On-field DPS</td>
+        <td class="val-mid">ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Топ пиро-ДПС, нужны Furina + Yelan. Редкий реран.</td>
+      </tr>
+      <tr class="tier-a">
+        <td><div class="char-name">Yelan</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-hydro">Hydro</span></td>
+        <td>Sub-DPS / Buffer</td>
+        <td class="val-mid">ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Лучший саб-ДПС для Hu Tao, Arlecchino, Neuvillette команд</td>
+      </tr>
+      <tr class="tier-a">
+        <td><div class="char-name">Arlecchino</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-pyro">Pyro</span></td>
+        <td>On-field DPS</td>
+        <td class="val-mid">ВЫСОКАЯ</td>
+        <td style="font-size:12px;">Новый топ пиро, самостоятельный, не требует хилов</td>
+      </tr>
+      <tr class="tier-a">
+        <td><div class="char-name">Raiden Shogun</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-electro">Electro</span></td>
+        <td>DPS / Battery</td>
+        <td class="val-mid">СРЕДНЯЯ</td>
+        <td style="font-size:12px;">Батарея и ДПС, частые рераны, ценность чуть снизилась</td>
+      </tr>
+      <tr class="tier-b">
+        <td><div class="char-name">Diluc / Mona / Keqing</div><div class="stars">★★★★★</div></td>
+        <td><span class="el el-pyro">Стандарт</span></td>
+        <td>Разное</td>
+        <td class="val-low">НИЗКАЯ</td>
+        <td style="font-size:12px;">Стандартные 5★ — выпадают из любого баннера, не редкие</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-purple">
+    <div class="alert-label">Что такое "AR45 с Hu Tao и Yelan"</div>
+    <p>Это аккаунт на Adventure Rank 45 (открыт весь контент) с двумя топовыми лимитными 5★: <strong>Ху Тао</strong> (пиро ДПС) и <strong>Йелань</strong> (гидро саб-ДПС). Вместе они образуют связку "Vaporize team" — одну из сильнейших в игре. Такой аккаунт позволяет сразу заходить в Спираль Бездны и бить топ-контент. Это реально ценная комбинация, т.к. Ху Тао выходит редко.</p>
+  </div>
+
+  <div class="alert alert-gold">
+    <div class="alert-label">Лучшие готовые связки на аккаунте</div>
+    <p><strong>Нейвиллет + Фурина</strong> — топ-1 связка. Нейвиллет бьёт миллионы, Фурина даёт +60% урона. Покупай любой аккаунт с этой парой и не пожалеешь.<br><br>
+    <strong>Ху Тао + Йелань</strong> — классика пиро. Долгосрочная ценность.<br><br>
+    <strong>Налида + Нилу или Аль-Хайтам</strong> — дендро-мета. Рвёт Абисс без проблем.<br><br>
+    <strong>Казуха + почти любой ДПС</strong> — анемо-саппорт поднимает любую команду.</p>
+  </div>
+</div>
+
+<!-- S4: CONSTELLATIONS -->
+<div class="section" id="consts">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Созвездия — C0, C1, C2, C6</h2>
+  </div>
+
+  <p>Созвездие (Constellation, C) — это "дублирование" персонажа. Каждый раз когда ты получаешь одного и того же 5★ снова, он получает уровень созвездия. Это <span class="hl">самый влиятельный фактор стоимости аккаунта</span> после набора персонажей.</p>
+
+  <div style="background:var(--gi-panel);border:1px solid var(--gi-border);padding:1rem 1.25rem;margin:1.25rem 0;">
+    <div class="const-row">
+      <span class="const-badge c0">C0</span>
+      <div style="flex:1;">Базовый персонаж — нет созвездий. Стандарт для реролл-аккаунтов.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--gi-muted);">+0% к цене</div>
+    </div>
+    <div class="const-row">
+      <span class="const-badge c1">C1</span>
+      <div style="flex:1;">Первое созвездие. Для многих персонажей (Hu Tao, Furina) — это огромный прирост. <strong>Hu Tao C1</strong> = больше не нужно прекращать атаки при низком HP.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--gi-green);">+30–80%</div>
+    </div>
+    <div class="const-row">
+      <span class="const-badge c2">C2</span>
+      <div style="flex:1;">Второе созвездие — часто критический скачок для DPS. <strong>Neuvillette C2</strong> — добавляет дополнительный заряд атаки, повышая урон на ~30%.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--gi-blue);">+50–150%</div>
+    </div>
+    <div class="const-row" style="border-bottom:none;">
+      <span class="const-badge c6">C6</span>
+      <div style="flex:1;">Максимум. Персонаж полностью прокачан по созвездиям. Стоит <strong>×7 стоимости одного 5★</strong>. Встречается у состоятельных игроков.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--gi-gold);">×5–10 цены</div>
+    </div>
+  </div>
+
+  <div class="alert alert-tip">
+    <div class="alert-label">Какие C1 реально важны</div>
+    <p>
+      <strong>Hu Tao C1</strong> — убирает ограничение по HP, играть становится в разы легче и сильнее.<br>
+      <strong>Furina C1</strong> — снижает требование к стаку HP команды.<br>
+      <strong>Nahida C1</strong> — добавляет Electro-сопротивление снижение, критично для Hyperbloom.<br>
+      <strong>Neuvillette C1</strong> — визуальный эффект, практически бесполезен. Не переплачивай за него.
+    </p>
+  </div>
+
+  <div class="formula">
+    Примерная оценка: (стоимость C0) + (кол-во дополнительных копий × 0.7 × стоимость C0)
+  </div>
+</div>
+
+<!-- S5: WEAPONS -->
+<div class="section" id="weapons">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Сигнатурное оружие</h2>
+  </div>
+
+  <p>Каждый топовый персонаж имеет своё <span class="hl">сигнатурное оружие</span> (signature weapon, "сига") — специально спроектированное под его кит. Наличие сигнатуры может удваивать стоимость аккаунта.</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">Staff of Homa</div>
+      <div class="info-card-val" style="color:var(--pyro);">Hu Tao</div>
+      <div class="info-card-sub">+66% к ДПС Ху Тао. Дефолт R1 уже огромен.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Tome of the Eternal Flow</div>
+      <div class="info-card-val" style="color:var(--hydro);">Neuvillette</div>
+      <div class="info-card-sub">+40–60% DPS над Prototype Amber.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Splendor of Tranquil Waters</div>
+      <div class="info-card-val" style="color:var(--hydro);">Furina</div>
+      <div class="info-card-sub">Сига Фурины. Заметный прирост бафа.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Freedom-Sworn</div>
+      <div class="info-card-val" style="color:var(--anemo);">Kazuha</div>
+      <div class="info-card-sub">+16% урона команде. Хорошо, но Iron Sting тоже норм.</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-label">Рефайн оружия (R1–R5)</div>
+    <p>Оружие баннера тоже имеет "рефайны" — от R1 до R5. Каждый рефайн = ещё одна копия оружия с баннера. <strong>R1 и R5 — огромная разница для некоторых видов оружия.</strong> Уточняй рефайн при покупке. "Neuvillette + Tome R2" стоит значительно дороже R1.</p>
+  </div>
+</div>
+
+<!-- S6: HOW TO EVALUATE -->
+<div class="section" id="evaluate">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Как правильно оценить аккаунт</h2>
+  </div>
+
+  <p>Продавцы часто пишут заманчивые описания. Вот как читать описание аккаунта как профессионал, не покупаясь на маркетинг.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">1</div>
+      <div>
+        <div class="step-title">Считай лимитных 5★ отдельно от стандартных</div>
+        <div class="step-desc">Лимитки (Hu Tao, Furina, Neuvillette...) — ценность. Стандарт (Diluc, Mona, Qiqi...) — бонус, не фактор цены. "10 пятизвёздочных" может означать 2 лимитки + 8 стандарта. Требуй список с именами.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">2</div>
+      <div>
+        <div class="step-title">Проверяй AR и прокачку персонажей</div>
+        <div class="step-desc">AR45+ и персонажи на уровне 80–90 с прокачанными талантами 8/8/8+ — это реально игровой аккаунт. AR40 с непрокачанными — придётся гриндить неделями самому.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">3</div>
+      <div>
+        <div class="step-title">Смотри на артефакты, не только персонажей</div>
+        <div class="step-desc">Хорошие 5★ артефакты в Genshin — это сотни часов фарма. Если на аккаунте прокачанные персонажи с нормальными артефактами (CR/CD 65%+/140%+) — это реальная ценность. Просто "есть артефакты" ничего не значит.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">4</div>
+      <div>
+        <div class="step-title">Спрашивай про примогемы и питти</div>
+        <div class="step-desc">Питти (pity) — накопленные крутки до гарантированного 5★. Если на аккаунте 70+ питти + 10 000 примогем — это бонус ~2 000 рублей к ценности. Всегда спрашивай у продавца.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">5</div>
+      <div>
+        <div class="step-title">Проверяй доступ к почте и регион сервера</div>
+        <div class="step-desc">Регион (NA / EU / Asia) нельзя сменить — это навсегда. Asia сервер дешевле, но если твои друзья на EU — ты не сможешь играть вместе. Доступ к оригинальной почте критичен — без него аккаунт в любой момент могут забрать.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <div class="alert-label">Формула оценки аккаунта</div>
+    <p>Примерный расчёт ценности:</p>
+  </div>
+  <div class="formula">
+Ценность ≈ (Σ ценности лимиток × созвездие-коэф) + (сигнатуры × 0.5) + (AR55+ бонус) + (примогемы / 160 × 100₽)
+  </div>
+
+  <div class="info-grid" style="margin-top:1.25rem;">
+    <div class="info-card">
+      <div class="info-card-label">Neuvillette C0 (ориентир)</div>
+      <div class="info-card-val" style="color:var(--hydro);">~3–5k₽</div>
+      <div class="info-card-sub">базовая лимитка топ-тира</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">+ Furina C0</div>
+      <div class="info-card-val" style="color:var(--hydro);">+2–4k₽</div>
+      <div class="info-card-sub">тоже топ-тир</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">+ Сигнатура к нему</div>
+      <div class="info-card-val" style="color:var(--gi-gold);">+1–3k₽</div>
+      <div class="info-card-sub">в зависимости от рефайна</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">AR45 vs AR55</div>
+      <div class="info-card-val" style="color:var(--gi-teal);">+1–2k₽</div>
+      <div class="info-card-sub">за прокачку мира</div>
+    </div>
+  </div>
+</div>
+
+<!-- S7: SCAMS -->
+<div class="section" id="scams">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">7 схем развода</h2>
+  </div>
+
+  <p>Гейминг-рынок полон нечестных продавцов. Вот реальные схемы, которые встречаются при покупке аккаунтов Genshin Impact. Изучи каждую.</p>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">01</span> Стандарт под видом лимитки</div>
+    <div class="scam-desc">В описании написано "6 пятизвёздочных персонажей" — звучит жирно. Но из них 5 стандартных (Diluc, Mona, Qiqi, Jean, Tighnari) и одна лимитка. Цена завышена.</div>
+    <div class="scam-how"><strong>Защита:</strong> Требуй полный список всех 5★ персонажей с именами. Оценивай только лимиток.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">02</span> Непрокачанный аккаунт на высоком AR</div>
+    <div class="scam-desc">AR55, но персонажи на уровне 1, таланты 1/1/1, артефакты — мусор 3★. Продавец выкачал мир и всё. Это мёртвый аккаунт — играть невозможно.</div>
+    <div class="scam-how"><strong>Защита:</strong> Требуй скриншоты персонажей с уровнями, талантами и артефактами. Особенно для "готового к игре" аккаунта.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">03</span> Неверный регион сервера</div>
+    <div class="scam-desc">Тебе нужен EU, а продают Asia. "Это то же самое, просто пинг чуть выше" — ложь. Потом ты узнаёшь, что твои друзья на EU, а играть вместе невозможно, и регион не меняется.</div>
+    <div class="scam-how"><strong>Защита:</strong> Уточняй регион (NA/EU/Asia/TW-HK-MO) ДО покупки. Проверяй лично при передаче.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">04</span> Отсутствие доступа к оригинальной почте</div>
+    <div class="scam-desc">"Почта не привязана / настройки не заданы" — это красный флаг, не бонус. Без оригинальной почты оригинальный владелец может восстановить аккаунт через поддержку HoYoverse в любой момент.</div>
+    <div class="scam-how"><strong>Защита:</strong> Только аккаунты с полным доступом к оригинальной почте или возможностью смены почты при передаче. Без этого — не покупай дорогой аккаунт.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">05</span> Фейковые примогемы и питти</div>
+    <div class="scam-desc">"50 000 примогемов на аккаунте" — звучит как целое состояние. Но это ~313 круток или ~2 гарантированных 5★. Проверяй: 50 000 примогемов ≠ 50 000 рублей ценности.</div>
+    <div class="scam-how"><strong>Защита:</strong> Конвертируй: 1 круток = ~160 примогемов. 90 круток = 1 гарантированный 5★. Оценивай трезво.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">06</span> Устаревший аккаунт "до меты"</div>
+    <div class="scam-desc">AR60 с Eula, Diluc C6, Klee — звучит жирно, но это персонажи 2020–2021 года. Мета ушла вперёд. Eula сейчас чуть ли не аутсайдер. За такой аккаунт просят "за созвездия", но практического толка мало.</div>
+    <div class="scam-how"><strong>Защита:</strong> Смотри тир-лист 2024–2025 (Neuvillette, Furina, Arlecchino — мета). Созвездия старых персонажей — не ценность.</div>
+  </div>
+
+  <div class="scam-card">
+    <div class="scam-title"><span class="scam-badge">07</span> Аккаунт с чужой историей доната</div>
+    <div class="scam-desc">HoYoverse хранит историю платежей. Если оригинальный владелец потратил реальные деньги — он может через суппорт доказать владение и вернуть аккаунт. Чем больше донат на аккаунте, тем выше риск возврата.</div>
+    <div class="scam-how"><strong>Защита:</strong> Лучший вариант — аккаунт с полным доступом к почте и сменой привязки. Для дорогих аккаунтов это критично.</div>
+  </div>
+</div>
+
+<!-- S8: CHECKLIST -->
+<div class="section" id="checklist">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Пошаговый чеклист покупки</h2>
+  </div>
+
+  <p>Следуй этому чеклисту для каждого аккаунта дороже 500₽. Продавец должен предоставить всё это без вопросов — если уходит от ответов, это сигнал.</p>
+
+  <ul class="checklist">
+    <li>
+      <div class="check-box ck-star">★</div>
+      <div><strong>Полный список 5★ персонажей с именами и созвездиями.</strong> Не "6 пятёрок", а именно имена и C0/C1/C2.</div>
+    </li>
+    <li>
+      <div class="check-box ck-star">★</div>
+      <div><strong>Регион сервера</strong> — NA, EU, Asia или TW/HK/MO. Проверяй сам при первом входе.</div>
+    </li>
+    <li>
+      <div class="check-box ck-ok">✓</div>
+      <div><strong>Скриншоты персонажей</strong> с уровнями, талантами (минимум 6/6/6 для основного ДПС) и артефактами.</div>
+    </li>
+    <li>
+      <div class="check-box ck-ok">✓</div>
+      <div><strong>Доступ к почте или возможность смены</strong> — для аккаунтов от 2000₽ это обязательно.</div>
+    </li>
+    <li>
+      <div class="check-box ck-ok">✓</div>
+      <div><strong>Количество примогемов и питти</strong> — сколько крутей накоплено и на каком питти находится ивентовый баннер.</div>
+    </li>
+    <li>
+      <div class="check-box ck-ok">✓</div>
+      <div><strong>Наличие сигнатурного оружия</strong> и его рефайн (R1–R5). Уточняй отдельно.</div>
+    </li>
+    <li>
+      <div class="check-box ck-ok">✓</div>
+      <div><strong>Прохождение Spiral Abyss</strong> (Башни) — если AR45+, спроси на какой этаж дошли. Это косвенный показатель качества артефактов.</div>
+    </li>
+    <li>
+      <div class="check-box ck-warn">✗</div>
+      <div><strong class="hl-r">Не покупай аккаунты "без почты" за большие деньги</strong> — риск возврата слишком высок.</div>
+    </li>
+    <li>
+      <div class="check-box ck-warn">✗</div>
+      <div><strong class="hl-r">Не принимай расплывчатые описания</strong> — "жирный аккаунт, много контента" без деталей = тратишь деньги вслепую.</div>
+    </li>
+    <li>
+      <div class="check-box ck-warn">✗</div>
+      <div><strong class="hl-r">Не уходи с платформы для сделки</strong> — если продавец предлагает перевести напрямую, минуя площадку, ты лишаешься защиты.</div>
+    </li>
+  </ul>
+
+  <div class="alert alert-tip">
+    <div class="alert-label">Секретный лайфхак при проверке</div>
+    <p>Попроси продавца зайти в игру и сделать скриншот экрана <strong>Wish History</strong> (История круток). Там видно: когда и что вытянули. По истории сразу ясно — аккаунт реален, а не нарисован в фотошопе.</p>
+  </div>
+
+  <div class="alert alert-purple">
+    <div class="alert-label">Ещё 5 лайфхаков</div>
+    <p>
+      <strong>1. Смотри дату последнего входа.</strong> Аккаунт, который не трогали 6+ месяцев — может быть украден или заброшен. Спрашивай.<br><br>
+      <strong>2. Проверяй Achievement Count.</strong> Много ачивок = много времени в игре = аккаунт реально живой, а не фейк.<br><br>
+      <strong>3. Сравни цену с актуальным ивентом.</strong> Если сейчас на баннере стоит Neuvillette и он есть на аккаунте — это не уникальность, это обычно. Ценнее аккаунт с персонажем, которого давно нет на баннере.<br><br>
+      <strong>4. Уточняй уровень Battle Pass.</strong> Купленные BP — косвенное подтверждение, что аккаунт активно использовался.<br><br>
+      <strong>5. Спрашивай про скины (Costumes).</strong> Скины на Ayaka, Jean, Fischl, Keqing стоят реальных денег и повышают ценность аккаунта.
+    </p>
+  </div>
+</div>
+
+<!-- S9: LISTING -->
+<div class="section" id="listing">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2 class="section-title">Название и описание для листинга</h2>
+  </div>
+
+  <p>Если ты продавец — вот готовые шаблоны названий и описаний на языке геймеров, которые реально конвертируют в продажи.</p>
+
+  <div class="product-block">
+    <div class="product-name">🌊 AR45 | Neuvillette C0 + Furina C0 | Сига Нейви | EU | FULL EMAIL</div>
+    <div class="product-desc">
+✨ Топ связка Нейвиллет + Фурина — заходишь и сразу бьёшь Абисс 36★
+
+— Adventure Rank 45 (открыт World Level 7, Spiral Abyss)
+— Neuvillette C0 + Tome of the Eternal Flow R1 (сигнатура)
+— Furina C0 (архонт Фонтейна, +60% урона любой команде)
+— Xiangling C6 + Bennett C6 (топ 4★ бесплатные буферы)
+— Артефакты на Нейви: CR 75% / CD 198% / набор Marechaussee Hunter
+— ~40 питти на ивент баннере + 3 000 примогемов
+— Сервер: Europe | Персонаж: Lumine (женский)
+— ПОЛНЫЙ ДОСТУП К ПОЧТЕ — смена на свою при передаче
+
+🔒 Передаю почту сразу после оплаты. Никакого риска отзыва.
+    </div>
+  </div>
+
+  <div class="product-block">
+    <div class="product-name">🔥 AR50 | Hu Tao C1 + Yelan + Zhongli | Staff of Homa | Asia | ТОПОВЫЙ</div>
+    <div class="product-desc">
+Классика пиро-ваппа — Ху Тао C1 уже прокачана и готова к игре 🔥
+
+— AR50 (World Level 8 максимум, весь контент открыт)
+— Hu Tao C1 (C1 убирает ограничение HP — играть легко и мощно)
+— Staff of Homa R1 (сигнатура Ху Тао, +66% к её ДПС)
+— Yelan C0 (лучший гидро-саб для Ху Тао)
+— Zhongli C0 (лучший щит в игре)
+— Ху Тао прокачана: уровень 90, таланты 10/10/10, арты ок
+— Прошел Spiral Abyss Floor 12 Chamber 1
+— 15 000 примогемов + 62 питти на ивент баннере
+— Сервер: Asia | MC мужской
+— Email unset — привяжи свой при первом входе
+
+⚡ Отдаю быстро, аккаунт проверен лично.
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <div class="alert-label">Что делает описание продающим</div>
+    <p>
+      <strong>1. Emoji в названии</strong> — выделяет в списке среди серых объявлений.<br>
+      <strong>2. Ключевые слова в заголовке</strong> — AR, имена персонажей, сервер, "FULL EMAIL". Покупатель сканирует именно это.<br>
+      <strong>3. Конкретика по артефактам</strong> — "CR 75% / CD 198%" говорит знающему покупателю больше, чем "хорошие арты".<br>
+      <strong>4. Питти и примогемы</strong> — всегда указывай. Это дополнительная ценность.<br>
+      <strong>5. "Email unset" или "FULL EMAIL"</strong> — это критично для покупателя. Всегда указывай статус почты.
+    </p>
+  </div>
+</div>
+
+<div class="guide-footer">
+  <div class="footer-logo">GENSHIN GUIDE</div>
+  <p>Полный гайд по аккаунтам Genshin Impact · 2025</p>
+  <p style="margin-top:4px;">Проверяй персонажей · Требуй доступ к почте · Сверяй регион</p>
+  <div style="margin-top:1rem;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+    <span class="el el-hydro">Neuvillette</span>
+    <span class="el el-hydro">Furina</span>
+    <span class="el el-anemo">Kazuha</span>
+    <span class="el el-geo">Zhongli</span>
+    <span class="el el-pyro">Hu Tao</span>
+    <span class="el el-hydro">Yelan</span>
+    <span class="el el-dendro">Nahida</span>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// Reading progress
+window.addEventListener('scroll', () => {
+  const prog = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('readingBar').style.width = Math.min(prog, 100) + '%';
+});
+
+// Particles
+const container = document.getElementById('particles');
+const colors = ['#c8a84b','#5b8fe8','#9b7fe8','#4ecdc4','#6ecb8a','#e8603a'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 2;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    bottom:${Math.random()*30}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*8+6}s;
+    animation-delay:${Math.random()*8}s;
+    --drift:${(Math.random()-0.5)*60}px;
+    opacity:0;
+    box-shadow:0 0 ${size*2}px currentColor;
+  `;
+  container.appendChild(p);
+}
+</script>
+</body>
+</html>
